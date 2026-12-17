@@ -1,202 +1,60 @@
-# 📡 AdaptCall — Reliability-First Communication Under Unreliable Networks
+# Oriel
 
-> A network-adaptive communication system that guarantees message delivery even in poor or disconnected network conditions using adaptive degradation, ACK-based retry protocol, and offline-first design.
+**Be heard. Every word of it.**
 
----
+On a weak network a video call can look fine and still swallow the one word that mattered: take *half* a tablet. Neither person knows it was lost. Oriel is a two-person video call that
 
-## 🎯 Core Idea
+1. **notices** when speech did not reach the listener,
+2. **plays it back** in the speaker's own voice, then returns to live,
+3. **shows the speaker** which important words were missed,
+4. **checks understanding**: the listener says the instruction back and the app compares it,
+5. **saves a card** on the listener's device that opens without internet.
 
-Most communication apps assume good internet.
+The first use is remote medical consultation. Oriel never gives medical advice: a person approves every instruction and makes every final decision.
 
-AdaptCall assumes the opposite.
+![The speaker sees exactly which words were missed](docs/missed-words.png)
 
-It dynamically adapts communication mode so that conversations never break, even at extremely low bandwidth or full disconnection.
+## Start and stop
 
----
+On Windows, double-click **Start Oriel** to start the app and open it, and **Stop Oriel** to stop it. You need [Node.js](https://nodejs.org) 20.19 or newer, and Chrome or Edge. The first start installs what it needs.
 
-## 🧠 What Makes This Project Unique
+On any system: `npm install`, `npm run build`, `npm start`, then open http://localhost:5000.
 
-- Works even at very low bandwidth (< 1 Kbps)
-- Offline-first messaging with guaranteed delivery
-- 5-level adaptive system instead of fixed communication mode
-- Built-in Network Chaos Simulator for real testing
-- Uses real distributed systems concepts, not just UI features
+The person who starts the call downloads the speech model once (about 80 MB). The other person downloads no model.
 
----
+**On two devices.** Browsers allow the camera only on `https` or `localhost`, so a phone needs a secure address. The quickest way is a tunnel: `cloudflared tunnel --url http://localhost:5000`. Open the address it prints on both devices. Calls over mobile data will often also need a TURN relay; see `.env.example`.
 
-## 🏗 Architecture Overview
+## Five-minute demo
 
-CLIENT (React + WebRTC)
+1. Start a call and open the link on a second device.
+2. Choose **Test line**, then **Lose my voice for 3 seconds**, and straight away say: "Take half a tablet of paracetamol twice a day, after food, for five days."
+3. The listener hears the missing words played back. The speaker sees which words were missed.
+4. Press **Correct, share it**, then **Check they understood**.
+5. Answer wrongly on purpose: "One tablet, twice a day." The speaker sees the mismatch. Explain again and answer correctly.
+6. End the call, turn the internet off, and open the saved card.
 
-- Network Monitor → decides mode
-- WebRTC → P2P communication
-- Offline Queue → IndexedDB storage
-- ACK Protocol → reliability
+The cut is real: audio packets are thrown away before they leave the device.
 
-↓
+## What is where
 
-WebRTC (DataChannel + Media)  
-Socket.IO (signaling)
-
-↓
-
-SERVER (Node.js)
-
-- Room management
-- Signaling
-- Health APIs
-- AI Summary APIs
-
----
-
-## 🔄 Adaptive Communication Modes
-
-| Network Condition | Mode     | Behavior               |
-| ----------------- | -------- | ---------------------- |
-| Excellent         | HD Video | Full video + audio     |
-| Good              | Lite     | Low-quality video      |
-| Poor              | Audio    | Audio only             |
-| Very Poor         | Text     | Messages only          |
-| Offline           | Offline  | Queue messages locally |
-
----
-
-## ✅ Reliable Message Delivery (ACK System)
-
-Each message follows a guaranteed delivery process:
-
-1. Message gets unique ID
-2. Sent via WebRTC or fallback
-3. Receiver sends ACK
-4. If no ACK → retry (up to 4 times)
-5. If still fails → marked as failed
-6. If offline → stored and retried later
-
----
-
-## 📴 Offline-First System
-
-- Messages stored in IndexedDB
-- Survives page reload / tab close
-- Automatically syncs on reconnect
-- Maintains correct order
-
----
-
-## 🔬 Network Chaos Simulator
-
-Simulate real network conditions inside the app:
-
-- Good network
-- 3G network
-- Poor connection
-- Fully offline
-
-This allows real testing of adaptation logic without external tools.
-
----
-
-## 🤖 AI Integration
-
-Server-side AI processing (secure, no key exposure):
-
-- Post-call summary
-- Action item extraction
-
----
-
-## 📊 Performance Results
-
-| Test Case                    | Result               |
-| ---------------------------- | -------------------- |
-| Message delivery (high loss) | 100% delivery        |
-| Offline message recovery     | 100% success         |
-| Mode switch speed            | < 50ms               |
-| Queue flush time             | < 1s for 10 messages |
-
----
-
-## ⚙️ Tech Stack
-
-- Frontend: React, Vite, Tailwind CSS
-- Backend: Node.js, Express, Socket.IO
-- P2P: WebRTC (DataChannel + Media)
-- Storage: IndexedDB
-- AI: Anthropic API (server-side)
-- Deployment: Docker
-
----
-
-## 📁 Project Structure
-
-adaptcall/
-├── server/
-│ ├── server.js
-│ └── package.json
-│
-├── client/
-│ ├── src/
-│ │ ├── pages/
-│ │ ├── components/
-│ │ ├── hooks/
-│ │ └── lib/
-│ └── package.json
-│
-├── EVALUATION.md
-├── docker-compose.yml
-├── .env.example
-└── README.md
-
----
-
-## 🚀 Running the Project
-
-### Using Docker (Recommended)
-
-```bash
-cp .env.example .env
-docker-compose up
-
-Client → http://localhost:3000
-Server → http://localhost:5000
-
-Manual Setup
-# Server
-cd server
-npm install
-node server.js
-
-# Client
-cd client
-npm install
-npm run dev
-🔐 Environment Variables
-# server/.env
-PORT=5000
-ANTHROPIC_API_KEY=your_key_here
-
-# client/.env
-VITE_SERVER_URL=http://localhost:5000
-🌐 Deployment
-Server → Render
-Client → Vercel
-🧠 Concepts Demonstrated
-Distributed Systems (eventual consistency, retries)
-Network Programming (WebRTC, ICE, STUN, TURN)
-Reliability Engineering (ACK, retry, failure handling)
-Offline-first architecture
-Real-time systems design
-📌 Key Takeaway
-
-AdaptCall is not about video calls.
-
-It is about ensuring communication never fails, even when networks do.
-
-🏁 Final Note
-
-This project focuses on reliability over features.
-
-Every component exists to answer one question:
-
-"What happens when the network is bad?"
 ```
+client/src/ui       screens
+client/src/call     the call, reconnection and playback
+client/src/lib      finding gaps, reading instructions, comparing answers
+client/src/speech   speech to text, on the speaker's device
+server              introduces the two people; never receives audio or transcripts
+test                logic tests, real calls, and the measurement
+```
+
+To save space, only what is needed to run the app is kept installed. Run `npm install` first if you want to build or test, and `npm prune --omit=dev` afterwards to shrink it again.
+
+`npm test` runs the logic tests, `npm run test:calls` runs real calls between two Chrome browsers, and `npm run measure` repeats the measurement in [EVALUATION.md](EVALUATION.md).
+
+**Optional second reader.** With `ANTHROPIC_API_KEY` set, Claude also reads the written words to flag missed or doubtful instructions. The app works without it, and the join screen says when it is on. This path has only been tested with a stand-in, not a live key.
+
+## Limits
+
+- English only. Hindi and Telugu were tried and left out; the reasons are in the evaluation.
+- It finds doses, warnings and follow-ups, not every kind of important sentence.
+- Two people per call, in Chrome or Edge. Safari and Firefox are untested.
+- It is a student prototype, not a certified medical device. Use pretend patients until it has had clinical, privacy and security review.

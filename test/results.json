@@ -1,0 +1,849 @@
+{
+ "sum": {
+  "date": "2026-12-17T12:02:32.726Z",
+  "cuts": 20,
+  "controls": 5,
+  "facts": 64,
+  "factsHeardNormal": 41,
+  "factsHeardOriel": 64,
+  "factsHeardWrongNormal": 1,
+  "wholeInstructionNormal": 5,
+  "wholeInstructionOriel": 20,
+  "byCutLength": {
+   "600": {
+    "facts": 16,
+    "normal": 14,
+    "oriel": 16
+   },
+   "1000": {
+    "facts": 16,
+    "normal": 12,
+    "oriel": 16
+   },
+   "2000": {
+    "facts": 16,
+    "normal": 9,
+    "oriel": 16
+   },
+   "3000": {
+    "facts": 16,
+    "normal": 6,
+    "oriel": 16
+   }
+  },
+  "cutsNoticed": 20,
+  "falseAlarms": 0,
+  "judgeCeiling": "16/16 facts read correctly with no cut"
+ },
+ "rows": [
+  {
+   "line": "dose",
+   "cut": null,
+   "noticed": false,
+   "normal": "Take half a tablet of Paracetamol twice a day, after food, for five days.",
+   "back": [],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "food",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "dose",
+   "cut": {
+    "ms": 600,
+    "at": 4202
+   },
+   "noticed": true,
+   "normal": "Take half a tablet of Paracetamol twice a day, after food. Five days.",
+   "back": [
+    "after food for five days."
+   ],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "food",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "dose",
+   "cut": {
+    "ms": 1000,
+    "at": 3797
+   },
+   "noticed": true,
+   "normal": "Take half a tablet of paracetamol twice a day, after food, five days.",
+   "back": [
+    "After food, four or five"
+   ],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "food",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "dose",
+   "cut": {
+    "ms": 2000,
+    "at": 3866
+   },
+   "noticed": true,
+   "normal": "Take half a tablet of paracetamol twice a day, after food.",
+   "back": [
+    "after food, for five days."
+   ],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "food",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "dose",
+   "cut": {
+    "ms": 3000,
+    "at": 2897
+   },
+   "noticed": true,
+   "normal": "Take half a tablet of paracetamol twice a day.",
+   "back": [
+    "Take half a tablet of paracetamol twice a day, after food, for five days."
+   ],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "food",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "insulin",
+   "cut": null,
+   "noticed": false,
+   "normal": "Take two capsules of amoxicillin three times a day for seven days.",
+   "back": [],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "insulin",
+   "cut": {
+    "ms": 600,
+    "at": 1086
+   },
+   "noticed": true,
+   "normal": "Take two capsules to seal in three times a day for seven days.",
+   "back": [
+    "Take two capsules of amoxicillin.",
+    "times a day for seven days."
+   ],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "insulin",
+   "cut": {
+    "ms": 1000,
+    "at": 3069
+   },
+   "noticed": true,
+   "normal": "Take two capsules of a moxacillin three times a day.",
+   "back": [
+    "Take two capsules of amoxicillin three times a day for seven days."
+   ],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "insulin",
+   "cut": {
+    "ms": 2000,
+    "at": 324
+   },
+   "noticed": true,
+   "normal": "Take 3 times a day for 7 days.",
+   "back": [
+    "Take two capsules of a moxacillin three times.",
+    "day for seven days."
+   ],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "insulin",
+   "cut": {
+    "ms": 3000,
+    "at": 1866
+   },
+   "noticed": true,
+   "normal": "Take two capsules of amoxus.",
+   "back": [
+    "Take two capsules of a moxacillin three times a day for seven days."
+   ],
+   "score": [
+    {
+     "fact": "medicine",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "amount",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "unit",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "times",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "days",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "visit",
+   "cut": null,
+   "noticed": false,
+   "normal": "Please come back in two weeks.",
+   "back": [],
+   "score": [
+    {
+     "fact": "backIn",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "visit",
+   "cut": {
+    "ms": 600,
+    "at": 951
+   },
+   "noticed": true,
+   "normal": "Please come back, Eks.",
+   "back": [
+    "Please come back in two weeks."
+   ],
+   "score": [
+    {
+     "fact": "backIn",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "visit",
+   "cut": {
+    "ms": 1000,
+    "at": 1149
+   },
+   "noticed": true,
+   "normal": "Please come back in",
+   "back": [
+    "Please come back in two weeks."
+   ],
+   "score": [
+    {
+     "fact": "backIn",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "visit",
+   "cut": {
+    "ms": 2000,
+    "at": 547
+   },
+   "noticed": true,
+   "normal": "Please",
+   "back": [
+    "Please come back in two weeks."
+   ],
+   "score": [
+    {
+     "fact": "backIn",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "visit",
+   "cut": {
+    "ms": 3000,
+    "at": 146
+   },
+   "noticed": true,
+   "normal": "Thank you.",
+   "back": [
+    "Please come back in two weeks."
+   ],
+   "score": [
+    {
+     "fact": "backIn",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "warning",
+   "cut": null,
+   "noticed": false,
+   "normal": "Stop and call me if you feel dizzy.",
+   "back": [],
+   "score": [
+    {
+     "fact": "acts",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "signs",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "warning",
+   "cut": {
+    "ms": 600,
+    "at": 820
+   },
+   "noticed": true,
+   "normal": "Stop and call to feel dizzy.",
+   "back": [
+    "Stop and call me if you feel"
+   ],
+   "score": [
+    {
+     "fact": "acts",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "signs",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "warning",
+   "cut": {
+    "ms": 1000,
+    "at": 391
+   },
+   "noticed": true,
+   "normal": "Stop. You feel dizzy.",
+   "back": [
+    "Stop and call me if you feel"
+   ],
+   "score": [
+    {
+     "fact": "acts",
+     "normal": false,
+     "wrong": true,
+     "adapt": true
+    },
+    {
+     "fact": "signs",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "warning",
+   "cut": {
+    "ms": 2000,
+    "at": 175
+   },
+   "noticed": true,
+   "normal": "See you.",
+   "back": [
+    "Stop and call me if you feel dizzy."
+   ],
+   "score": [
+    {
+     "fact": "acts",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "signs",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "warning",
+   "cut": {
+    "ms": 3000,
+    "at": 168
+   },
+   "noticed": true,
+   "normal": "you",
+   "back": [
+    "Stop and call me if you feel dizzy."
+   ],
+   "score": [
+    {
+     "fact": "acts",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "signs",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "alcohol",
+   "cut": null,
+   "noticed": false,
+   "normal": "Do not drink alcohol with this medicine.",
+   "back": [],
+   "score": [
+    {
+     "fact": "things",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "not",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "alcohol",
+   "cut": {
+    "ms": 600,
+    "at": 647
+   },
+   "noticed": true,
+   "normal": "Do not drink alcohol with this medicine.",
+   "back": [
+    "Do not drink alcohol with this.",
+    "Medicine."
+   ],
+   "score": [
+    {
+     "fact": "things",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "not",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "alcohol",
+   "cut": {
+    "ms": 1000,
+    "at": 285
+   },
+   "noticed": true,
+   "normal": "Do not fall with this medicine.",
+   "back": [
+    "Do not drink alcohol with",
+    "Listen."
+   ],
+   "score": [
+    {
+     "fact": "things",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "not",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "alcohol",
+   "cut": {
+    "ms": 2000,
+    "at": 1129
+   },
+   "noticed": true,
+   "normal": "Do not drink alcohol.",
+   "back": [
+    "Do not drink alcohol with this medicine."
+   ],
+   "score": [
+    {
+     "fact": "things",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "not",
+     "normal": true,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  },
+  {
+   "line": "alcohol",
+   "cut": {
+    "ms": 3000,
+    "at": 112
+   },
+   "noticed": true,
+   "normal": "Thank you.",
+   "back": [
+    "Do not drink alcohol with this medicine."
+   ],
+   "score": [
+    {
+     "fact": "things",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    },
+    {
+     "fact": "not",
+     "normal": false,
+     "wrong": false,
+     "adapt": true
+    }
+   ]
+  }
+ ]
+}

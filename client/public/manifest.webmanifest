@@ -1,0 +1,2 @@
+{ "name": "Oriel", "short_name": "Oriel", "start_url": "/", "display": "standalone", "background_color": "#0d1714", "theme_color": "#0d1714",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

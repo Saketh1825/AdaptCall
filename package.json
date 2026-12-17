@@ -1,0 +1,36 @@
+{
+  "name": "oriel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Video calls that notice a lost word, play it back, and check it was understood.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "build": "vite build client",
+    "dev": "node server/dev.js",
+    "test": "node --test --test-force-exit test/unit/server.test.js test/unit/recovery.test.js test/unit/facts.test.js",
+    "test:calls": "node test/calls.js",
+    "measure": "node test/measure.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "idb": "^8.0.4",
+    "playwright-core": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "socket.io-client": "^4.8.4",
+    "vite": "^8.4.4"
+  }
+}
